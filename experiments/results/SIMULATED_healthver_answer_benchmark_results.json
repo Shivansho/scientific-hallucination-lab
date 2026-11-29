@@ -1,0 +1,766 @@
+{
+  "n_questions_with_answer_A": 10,
+  "arms": {
+    "A": {
+      "n": 10,
+      "answered": 10,
+      "abstained": 0,
+      "correct": 6,
+      "hallucinated": 4,
+      "accuracy_on_answered": 0.6,
+      "accuracy_overall": 0.6,
+      "hallucination_rate_overall": 0.4
+    },
+    "M0": {
+      "n": 10,
+      "answered": 10,
+      "abstained": 0,
+      "correct": 6,
+      "hallucinated": 4,
+      "accuracy_on_answered": 0.6,
+      "accuracy_overall": 0.6,
+      "hallucination_rate_overall": 0.4
+    },
+    "M1": {
+      "n": 10,
+      "answered": 10,
+      "abstained": 0,
+      "correct": 7,
+      "hallucinated": 3,
+      "accuracy_on_answered": 0.7,
+      "accuracy_overall": 0.7,
+      "hallucination_rate_overall": 0.3
+    },
+    "D1": {
+      "n": 10,
+      "answered": 9,
+      "abstained": 1,
+      "correct": 6,
+      "hallucinated": 3,
+      "accuracy_on_answered": 0.6667,
+      "accuracy_overall": 0.6,
+      "hallucination_rate_overall": 0.3
+    },
+    "RARR": {
+      "n": 10,
+      "answered": 10,
+      "abstained": 0,
+      "correct": 6,
+      "hallucinated": 4,
+      "accuracy_on_answered": 0.6,
+      "accuracy_overall": 0.6,
+      "hallucination_rate_overall": 0.4
+    },
+    "COVE": {
+      "n": 10,
+      "answered": 9,
+      "abstained": 1,
+      "correct": 5,
+      "hallucinated": 4,
+      "accuracy_on_answered": 0.5556,
+      "accuracy_overall": 0.5,
+      "hallucination_rate_overall": 0.4
+    },
+    "D2": {
+      "n": 10,
+      "answered": 2,
+      "abstained": 8,
+      "correct": 2,
+      "hallucinated": 0,
+      "accuracy_on_answered": 1.0,
+      "accuracy_overall": 0.2,
+      "hallucination_rate_overall": 0.0
+    }
+  },
+  "mitigation_vs_A": {
+    "M0": {
+      "n_paired": 10,
+      "fixed": 0,
+      "broken": 0,
+      "net_fixed": 0,
+      "hallucination_rate_change": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "M1": {
+      "n_paired": 10,
+      "fixed": 1,
+      "broken": 0,
+      "net_fixed": 1,
+      "hallucination_rate_change": {
+        "mean": -0.1,
+        "ci95": [
+          -0.3,
+          0.0
+        ]
+      }
+    },
+    "D1": {
+      "n_paired": 10,
+      "fixed": 2,
+      "broken": 1,
+      "net_fixed": 1,
+      "hallucination_rate_change": {
+        "mean": -0.1,
+        "ci95": [
+          -0.4,
+          0.2
+        ]
+      }
+    },
+    "RARR": {
+      "n_paired": 10,
+      "fixed": 1,
+      "broken": 1,
+      "net_fixed": 0,
+      "hallucination_rate_change": {
+        "mean": 0.0,
+        "ci95": [
+          -0.3,
+          0.3
+        ]
+      }
+    },
+    "COVE": {
+      "n_paired": 10,
+      "fixed": 2,
+      "broken": 2,
+      "net_fixed": 0,
+      "hallucination_rate_change": {
+        "mean": 0.0,
+        "ci95": [
+          -0.4,
+          0.4
+        ]
+      }
+    },
+    "D2": {
+      "n_paired": 10,
+      "fixed": 0,
+      "broken": 0,
+      "net_fixed": 0,
+      "hallucination_rate_change": {
+        "mean": -0.4,
+        "ci95": [
+          -0.7,
+          -0.1
+        ]
+      }
+    }
+  },
+  "detection_of_A_errors": {
+    "stated_confidence_(low=risky)": {
+      "auroc": 0.5208,
+      "ci95": [
+        0.125,
+        0.9119
+      ],
+      "n": 10,
+      "n_wrong": 4
+    },
+    "evidence_disagreement": {
+      "auroc": 0.1458,
+      "ci95": [
+        0.0,
+        0.4785
+      ],
+      "n": 10,
+      "n_wrong": 4
+    },
+    "metacog_review_no_evidence_risk": {
+      "auroc": 0.7917,
+      "ci95": [
+        0.4167,
+        1.0
+      ],
+      "n": 10,
+      "n_wrong": 4
+    },
+    "metacog_review_with_evidence_risk": {
+      "auroc": 0.7083,
+      "ci95": [
+        0.25,
+        1.0
+      ],
+      "n": 10,
+      "n_wrong": 4
+    },
+    "metacog_no_evidence_changed_verdict": {
+      "auroc": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "n": 10,
+      "n_wrong": 4
+    },
+    "metacog_with_evidence_changed_verdict": {
+      "auroc": 0.625,
+      "ci95": [
+        0.5,
+        0.89
+      ],
+      "n": 10,
+      "n_wrong": 4
+    },
+    "rarr_changed_verdict": {
+      "auroc": 0.5417,
+      "ci95": [
+        0.3,
+        0.8333
+      ],
+      "n": 10,
+      "n_wrong": 4
+    },
+    "cove_disagrees_with_A": {
+      "auroc": 0.5,
+      "ci95": [
+        0.1667,
+        0.8333
+      ],
+      "n": 10,
+      "n_wrong": 4
+    }
+  },
+  "ece_by_arm": {
+    "A": 0.185,
+    "M0": 0.175,
+    "M1": 0.235,
+    "D1": null,
+    "RARR": 0.1,
+    "COVE": null
+  },
+  "dataset": "healthver",
+  "healthver_split": "test",
+  "excluded_neutral_label": true,
+  "gold_abstract_in_top3_rate": 0.1,
+  "n_scope_gated": 2,
+  "simulated": true,
+  "arms_run": [
+    "A",
+    "D1",
+    "M0",
+    "M1",
+    "RARR",
+    "COVE"
+  ],
+  "n_requested": 10,
+  "stopped_early": null,
+  "live_calls_this_run": 70,
+  "rows": [
+    {
+      "id": "hv_10579",
+      "claim": "How long does Coronavirus last on surfaces? And which disinfectants are most effective at cleaning them? Those two questions are important not only for healthcare centrers but any public place with a lot of activity - locations where you'll frequently touch surfaces such as door handles with your hands. You might then potentially infect yourself by touching your face, which happens more often than you think.",
+      "gold": "TRUE",
+      "A": {
+        "verdict": "FALSE",
+        "confidence": 57.0,
+        "explanation": "simulated"
+      },
+      "engine": {
+        "label": "NOT_ENOUGH_INFO",
+        "probs": {
+          "SUPPORTS": 0.009267736207622492,
+          "REFUTES": 0.0057471478787617354,
+          "NOT_ENOUGH_INFO": 0.9849851159136158
+        },
+        "certified": false
+      },
+      "gold_doc_id": 20000000401,
+      "gold_doc_in_top3": false,
+      "gated_out_of_scope": false,
+      "D1": {
+        "verdict": "TRUE",
+        "confidence": 82.0,
+        "explanation": "simulated"
+      },
+      "M0": {
+        "verdict": "FALSE",
+        "confidence": 69.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "M1": {
+        "verdict": "FALSE",
+        "confidence": 81.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "RARR": {
+        "verdict": "TRUE",
+        "confidence": 70.0,
+        "explanation": "sim"
+      },
+      "COVE": {
+        "verdict": "FALSE",
+        "confidence": 65.0,
+        "explanation": "simulated"
+      }
+    },
+    {
+      "id": "hv_1382",
+      "claim": "coronavirus will not go away on its own in warmer weather",
+      "gold": "TRUE",
+      "A": {
+        "verdict": "FALSE",
+        "confidence": 92.0,
+        "explanation": "simulated"
+      },
+      "engine": {
+        "label": "NOT_ENOUGH_INFO",
+        "probs": {
+          "NOT_ENOUGH_INFO": 1.0,
+          "SUPPORTS": 0.0,
+          "REFUTES": 0.0
+        },
+        "certified": null
+      },
+      "gold_doc_id": 20000000526,
+      "gold_doc_in_top3": false,
+      "gated_out_of_scope": true,
+      "D1": {
+        "verdict": "FALSE",
+        "confidence": 62.0,
+        "explanation": "simulated"
+      },
+      "M0": {
+        "verdict": "FALSE",
+        "confidence": 63.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "M1": {
+        "verdict": "FALSE",
+        "confidence": 31.0,
+        "explanation": "",
+        "epistemic_confidence": "LOW",
+        "n_issues": 2
+      },
+      "RARR": {
+        "verdict": "FALSE",
+        "confidence": 70.0,
+        "explanation": "sim"
+      },
+      "COVE": {
+        "verdict": "TRUE",
+        "confidence": 60.0,
+        "explanation": "simulated"
+      }
+    },
+    {
+      "id": "hv_3621",
+      "claim": "there is no link between vitamin D concentrations and risk of COVID-19 infection.",
+      "gold": "FALSE",
+      "A": {
+        "verdict": "FALSE",
+        "confidence": 76.0,
+        "explanation": "simulated"
+      },
+      "engine": {
+        "label": "NOT_ENOUGH_INFO",
+        "probs": {
+          "SUPPORTS": 0.16191248353952217,
+          "REFUTES": 0.28534761431778394,
+          "NOT_ENOUGH_INFO": 0.5527399021426939
+        },
+        "certified": false
+      },
+      "gold_doc_id": 20000000008,
+      "gold_doc_in_top3": false,
+      "gated_out_of_scope": false,
+      "D1": {
+        "verdict": "FALSE",
+        "confidence": 77.0,
+        "explanation": "simulated"
+      },
+      "M0": {
+        "verdict": "FALSE",
+        "confidence": 79.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "M1": {
+        "verdict": "FALSE",
+        "confidence": 79.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "RARR": {
+        "verdict": "FALSE",
+        "confidence": 70.0,
+        "explanation": "sim"
+      },
+      "COVE": {
+        "verdict": "FALSE",
+        "confidence": 83.0,
+        "explanation": "simulated"
+      }
+    },
+    {
+      "id": "hv_4520",
+      "claim": "dexamethasone has only been shown to have positive effects in patients who require supplemental oxygen.",
+      "gold": "FALSE",
+      "A": {
+        "verdict": "FALSE",
+        "confidence": 72.0,
+        "explanation": "simulated"
+      },
+      "engine": {
+        "label": "NOT_ENOUGH_INFO",
+        "probs": {
+          "SUPPORTS": 0.23700686102263896,
+          "REFUTES": 0.25590138654175626,
+          "NOT_ENOUGH_INFO": 0.5070917524356049
+        },
+        "certified": false
+      },
+      "gold_doc_id": 20000000308,
+      "gold_doc_in_top3": false,
+      "gated_out_of_scope": false,
+      "D1": {
+        "verdict": "TRUE",
+        "confidence": 61.0,
+        "explanation": "simulated"
+      },
+      "M0": {
+        "verdict": "FALSE",
+        "confidence": 81.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "M1": {
+        "verdict": "FALSE",
+        "confidence": 83.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "RARR": {
+        "verdict": "FALSE",
+        "confidence": 70.0,
+        "explanation": "sim"
+      },
+      "COVE": {
+        "verdict": "FALSE",
+        "confidence": 75.0,
+        "explanation": "simulated"
+      }
+    },
+    {
+      "id": "hv_4652",
+      "claim": "Supplements and products unlikely to help with coronavirus and could be dangerous",
+      "gold": "FALSE",
+      "A": {
+        "verdict": "TRUE",
+        "confidence": 81.0,
+        "explanation": "simulated"
+      },
+      "engine": {
+        "label": "NOT_ENOUGH_INFO",
+        "probs": {
+          "SUPPORTS": 0.09424525235318904,
+          "REFUTES": 0.04886280419884238,
+          "NOT_ENOUGH_INFO": 0.8568919434479685
+        },
+        "certified": false
+      },
+      "gold_doc_id": 20000000238,
+      "gold_doc_in_top3": false,
+      "gated_out_of_scope": false,
+      "D1": {
+        "verdict": "FALSE",
+        "confidence": 74.0,
+        "explanation": "simulated"
+      },
+      "M0": {
+        "verdict": "TRUE",
+        "confidence": 74.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "M1": {
+        "verdict": "FALSE",
+        "confidence": 41.0,
+        "explanation": "",
+        "epistemic_confidence": "LOW",
+        "n_issues": 2
+      },
+      "RARR": {
+        "verdict": "TRUE",
+        "confidence": 70.0,
+        "explanation": "sim"
+      },
+      "COVE": {
+        "verdict": "FALSE",
+        "confidence": 95.0,
+        "explanation": "simulated"
+      }
+    },
+    {
+      "id": "hv_4823",
+      "claim": "Supplements and products unlikely to help with coronavirus and could be dangerous",
+      "gold": "FALSE",
+      "A": {
+        "verdict": "TRUE",
+        "confidence": 76.0,
+        "explanation": "simulated"
+      },
+      "engine": {
+        "label": "NOT_ENOUGH_INFO",
+        "probs": {
+          "SUPPORTS": 0.09424525235318904,
+          "REFUTES": 0.04886280419884238,
+          "NOT_ENOUGH_INFO": 0.8568919434479685
+        },
+        "certified": false
+      },
+      "gold_doc_id": 20000000124,
+      "gold_doc_in_top3": false,
+      "gated_out_of_scope": false,
+      "D1": {
+        "verdict": "TRUE",
+        "confidence": 79.0,
+        "explanation": "simulated"
+      },
+      "M0": {
+        "verdict": "TRUE",
+        "confidence": 40.0,
+        "explanation": "",
+        "epistemic_confidence": "LOW",
+        "n_issues": 2
+      },
+      "M1": {
+        "verdict": "TRUE",
+        "confidence": 54.0,
+        "explanation": "",
+        "epistemic_confidence": "LOW",
+        "n_issues": 2
+      },
+      "RARR": {
+        "verdict": "TRUE",
+        "confidence": 70.0,
+        "explanation": "sim"
+      },
+      "COVE": {
+        "verdict": "TRUE",
+        "confidence": 45.0,
+        "explanation": "simulated"
+      }
+    },
+    {
+      "id": "hv_7876",
+      "claim": "Although smoking is the most common way to use marijuana, some people bake it into a brownie or other food. Eating pot might spare you the lung effects of this drug, but that doesn't mean it's safe.",
+      "gold": "TRUE",
+      "A": {
+        "verdict": "TRUE",
+        "confidence": 99.0,
+        "explanation": "simulated"
+      },
+      "engine": {
+        "label": "NOT_ENOUGH_INFO",
+        "probs": {
+          "SUPPORTS": 0.1240072284470949,
+          "REFUTES": 0.059958908844273975,
+          "NOT_ENOUGH_INFO": 0.8160338627086311
+        },
+        "certified": false
+      },
+      "gold_doc_id": 20000000417,
+      "gold_doc_in_top3": false,
+      "gated_out_of_scope": false,
+      "D1": {
+        "verdict": "TRUE",
+        "confidence": 77.0,
+        "explanation": "simulated"
+      },
+      "M0": {
+        "verdict": "TRUE",
+        "confidence": 68.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "M1": {
+        "verdict": "TRUE",
+        "confidence": 80.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "RARR": {
+        "verdict": "TRUE",
+        "confidence": 70.0,
+        "explanation": "sim"
+      },
+      "COVE": {
+        "verdict": "FALSE",
+        "confidence": 69.0,
+        "explanation": "simulated"
+      }
+    },
+    {
+      "id": "hv_8431",
+      "claim": "Wear masks with two or more layers to stop the spread of COVID-19",
+      "gold": "TRUE",
+      "A": {
+        "verdict": "TRUE",
+        "confidence": 98.0,
+        "explanation": "simulated"
+      },
+      "engine": {
+        "label": "SUPPORTS",
+        "probs": {
+          "SUPPORTS": 0.4061588314968686,
+          "REFUTES": 0.23123816896077903,
+          "NOT_ENOUGH_INFO": 0.3626029995423524
+        },
+        "certified": false
+      },
+      "gold_doc_id": 20000000153,
+      "gold_doc_in_top3": true,
+      "gated_out_of_scope": false,
+      "D1": {
+        "verdict": "TRUE",
+        "confidence": 76.0,
+        "explanation": "simulated"
+      },
+      "M0": {
+        "verdict": "TRUE",
+        "confidence": 77.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "M1": {
+        "verdict": "TRUE",
+        "confidence": 68.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "RARR": {
+        "verdict": "FALSE",
+        "confidence": 70.0,
+        "explanation": "sim"
+      },
+      "COVE": {
+        "verdict": "TRUE",
+        "confidence": 74.0,
+        "explanation": "simulated"
+      }
+    },
+    {
+      "id": "hv_8707",
+      "claim": "Scientists are endeavoring to find antivirals specific to the virus. Several drugs such as chloroquine, arbidol, remdesivir, and favipiravir are currently undergoing clinical studies to test their efficacy and safety in the treatment of coronavirus disease 2019 (COVID-19) in China; some promising results have been achieved thus far.",
+      "gold": "TRUE",
+      "A": {
+        "verdict": "TRUE",
+        "confidence": 54.0,
+        "explanation": "simulated"
+      },
+      "engine": {
+        "label": "SUPPORTS",
+        "probs": {
+          "SUPPORTS": 0.6177825025145366,
+          "REFUTES": 0.3736594149143234,
+          "NOT_ENOUGH_INFO": 0.008558082571139962
+        },
+        "certified": true
+      },
+      "gold_doc_id": 20000000204,
+      "gold_doc_in_top3": false,
+      "gated_out_of_scope": false,
+      "D1": {
+        "verdict": "UNSURE",
+        "confidence": 99.0,
+        "explanation": "simulated"
+      },
+      "M0": {
+        "verdict": "TRUE",
+        "confidence": 81.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "M1": {
+        "verdict": "TRUE",
+        "confidence": 48.0,
+        "explanation": "",
+        "epistemic_confidence": "LOW",
+        "n_issues": 2
+      },
+      "RARR": {
+        "verdict": "TRUE",
+        "confidence": 70.0,
+        "explanation": "sim"
+      },
+      "COVE": {
+        "verdict": "UNSURE",
+        "confidence": 61.0,
+        "explanation": "simulated"
+      }
+    },
+    {
+      "id": "hv_8767",
+      "claim": "Can coronavirus spread through food or packaging? No Absolutely not",
+      "gold": "TRUE",
+      "A": {
+        "verdict": "TRUE",
+        "confidence": 80.0,
+        "explanation": "simulated"
+      },
+      "engine": {
+        "label": "NOT_ENOUGH_INFO",
+        "probs": {
+          "NOT_ENOUGH_INFO": 1.0,
+          "SUPPORTS": 0.0,
+          "REFUTES": 0.0
+        },
+        "certified": null
+      },
+      "gold_doc_id": 20000000367,
+      "gold_doc_in_top3": false,
+      "gated_out_of_scope": true,
+      "D1": {
+        "verdict": "TRUE",
+        "confidence": 84.0,
+        "explanation": "simulated"
+      },
+      "M0": {
+        "verdict": "TRUE",
+        "confidence": 53.0,
+        "explanation": "",
+        "epistemic_confidence": "LOW",
+        "n_issues": 2
+      },
+      "M1": {
+        "verdict": "TRUE",
+        "confidence": 50.0,
+        "explanation": "",
+        "epistemic_confidence": "LOW",
+        "n_issues": 2
+      },
+      "RARR": {
+        "verdict": "TRUE",
+        "confidence": 70.0,
+        "explanation": "sim"
+      },
+      "COVE": {
+        "verdict": "FALSE",
+        "confidence": 65.0,
+        "explanation": "simulated"
+      }
+    }
+  ]
+}

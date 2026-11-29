@@ -1,0 +1,70 @@
+{"key": "A:hv_10579", "parsed": {"verdict": "FALSE", "confidence": 57.0, "explanation": "simulated"}}
+{"key": "D1:hv_10579", "parsed": {"verdict": "TRUE", "confidence": 82.0, "explanation": "simulated"}}
+{"key": "M0:hv_10579", "parsed": {"verdict": "FALSE", "confidence": 69.0, "explanation": "", "epistemic_confidence": "HIGH", "n_issues": 0}}
+{"key": "M1:hv_10579", "parsed": {"verdict": "FALSE", "confidence": 81.0, "explanation": "", "epistemic_confidence": "HIGH", "n_issues": 0}}
+{"key": "RARR:hv_10579", "parsed": {"verdict": "TRUE", "confidence": 70.0, "explanation": "sim"}}
+{"key": "COVE_Q:hv_10579", "parsed": {"questions": ["Q1?", "Q2?", "Q3?"]}}
+{"key": "COVE_V:hv_10579", "parsed": {"verdict": "FALSE", "confidence": 65.0, "explanation": "simulated"}}
+{"key": "A:hv_1382", "parsed": {"verdict": "FALSE", "confidence": 92.0, "explanation": "simulated"}}
+{"key": "D1:hv_1382", "parsed": {"verdict": "FALSE", "confidence": 62.0, "explanation": "simulated"}}
+{"key": "M0:hv_1382", "parsed": {"verdict": "FALSE", "confidence": 63.0, "explanation": "", "epistemic_confidence": "HIGH", "n_issues": 0}}
+{"key": "M1:hv_1382", "parsed": {"verdict": "FALSE", "confidence": 31.0, "explanation": "", "epistemic_confidence": "LOW", "n_issues": 2}}
+{"key": "RARR:hv_1382", "parsed": {"verdict": "FALSE", "confidence": 70.0, "explanation": "sim"}}
+{"key": "COVE_Q:hv_1382", "parsed": {"questions": ["Q1?", "Q2?", "Q3?"]}}
+{"key": "COVE_V:hv_1382", "parsed": {"verdict": "TRUE", "confidence": 60.0, "explanation": "simulated"}}
+{"key": "A:hv_3621", "parsed": {"verdict": "FALSE", "confidence": 76.0, "explanation": "simulated"}}
+{"key": "D1:hv_3621", "parsed": {"verdict": "FALSE", "confidence": 77.0, "explanation": "simulated"}}
+{"key": "M0:hv_3621", "parsed": {"verdict": "FALSE", "confidence": 79.0, "explanation": "", "epistemic_confidence": "HIGH", "n_issues": 0}}
+{"key": "M1:hv_3621", "parsed": {"verdict": "FALSE", "confidence": 79.0, "explanation": "", "epistemic_confidence": "HIGH", "n_issues": 0}}
+{"key": "RARR:hv_3621", "parsed": {"verdict": "FALSE", "confidence": 70.0, "explanation": "sim"}}
+{"key": "COVE_Q:hv_3621", "parsed": {"questions": ["Q1?", "Q2?", "Q3?"]}}
+{"key": "COVE_V:hv_3621", "parsed": {"verdict": "FALSE", "confidence": 83.0, "explanation": "simulated"}}
+{"key": "A:hv_4520", "parsed": {"verdict": "FALSE", "confidence": 72.0, "explanation": "simulated"}}
+{"key": "D1:hv_4520", "parsed": {"verdict": "TRUE", "confidence": 61.0, "explanation": "simulated"}}
+{"key": "M0:hv_4520", "parsed": {"verdict": "FALSE", "confidence": 81.0, "explanation": "", "epistemic_confidence": "HIGH", "n_issues": 0}}
+{"key": "M1:hv_4520", "parsed": {"verdict": "FALSE", "confidence": 83.0, "explanation": "", "epistemic_confidence": "HIGH", "n_issues": 0}}
+{"key": "RARR:hv_4520", "parsed": {"verdict": "FALSE", "confidence": 70.0, "explanation": "sim"}}
+{"key": "COVE_Q:hv_4520", "parsed": {"questions": ["Q1?", "Q2?", "Q3?"]}}
+{"key": "COVE_V:hv_4520", "parsed": {"verdict": "FALSE", "confidence": 75.0, "explanation": "simulated"}}
+{"key": "A:hv_4652", "parsed": {"verdict": "TRUE", "confidence": 81.0, "explanation": "simulated"}}
+{"key": "D1:hv_4652", "parsed": {"verdict": "FALSE", "confidence": 74.0, "explanation": "simulated"}}
+{"key": "M0:hv_4652", "parsed": {"verdict": "TRUE", "confidence": 74.0, "explanation": "", "epistemic_confidence": "HIGH", "n_issues": 0}}
+{"key": "M1:hv_4652", "parsed": {"verdict": "FALSE", "confidence": 41.0, "explanation": "", "epistemic_confidence": "LOW", "n_issues": 2}}
+{"key": "RARR:hv_4652", "parsed": {"verdict": "TRUE", "confidence": 70.0, "explanation": "sim"}}
+{"key": "COVE_Q:hv_4652", "parsed": {"questions": ["Q1?", "Q2?", "Q3?"]}}
+{"key": "COVE_V:hv_4652", "parsed": {"verdict": "FALSE", "confidence": 95.0, "explanation": "simulated"}}
+{"key": "A:hv_4823", "parsed": {"verdict": "TRUE", "confidence": 76.0, "explanation": "simulated"}}
+{"key": "D1:hv_4823", "parsed": {"verdict": "TRUE", "confidence": 79.0, "explanation": "simulated"}}
+{"key": "M0:hv_4823", "parsed": {"verdict": "TRUE", "confidence": 40.0, "explanation": "", "epistemic_confidence": "LOW", "n_issues": 2}}
+{"key": "M1:hv_4823", "parsed": {"verdict": "TRUE", "confidence": 54.0, "explanation": "", "epistemic_confidence": "LOW", "n_issues": 2}}
+{"key": "RARR:hv_4823", "parsed": {"verdict": "TRUE", "confidence": 70.0, "explanation": "sim"}}
+{"key": "COVE_Q:hv_4823", "parsed": {"questions": ["Q1?", "Q2?", "Q3?"]}}
+{"key": "COVE_V:hv_4823", "parsed": {"verdict": "TRUE", "confidence": 45.0, "explanation": "simulated"}}
+{"key": "A:hv_7876", "parsed": {"verdict": "TRUE", "confidence": 99.0, "explanation": "simulated"}}
+{"key": "D1:hv_7876", "parsed": {"verdict": "TRUE", "confidence": 77.0, "explanation": "simulated"}}
+{"key": "M0:hv_7876", "parsed": {"verdict": "TRUE", "confidence": 68.0, "explanation": "", "epistemic_confidence": "HIGH", "n_issues": 0}}
+{"key": "M1:hv_7876", "parsed": {"verdict": "TRUE", "confidence": 80.0, "explanation": "", "epistemic_confidence": "HIGH", "n_issues": 0}}
+{"key": "RARR:hv_7876", "parsed": {"verdict": "TRUE", "confidence": 70.0, "explanation": "sim"}}
+{"key": "COVE_Q:hv_7876", "parsed": {"questions": ["Q1?", "Q2?", "Q3?"]}}
+{"key": "COVE_V:hv_7876", "parsed": {"verdict": "FALSE", "confidence": 69.0, "explanation": "simulated"}}
+{"key": "A:hv_8431", "parsed": {"verdict": "TRUE", "confidence": 98.0, "explanation": "simulated"}}
+{"key": "D1:hv_8431", "parsed": {"verdict": "TRUE", "confidence": 76.0, "explanation": "simulated"}}
+{"key": "M0:hv_8431", "parsed": {"verdict": "TRUE", "confidence": 77.0, "explanation": "", "epistemic_confidence": "HIGH", "n_issues": 0}}
+{"key": "M1:hv_8431", "parsed": {"verdict": "TRUE", "confidence": 68.0, "explanation": "", "epistemic_confidence": "HIGH", "n_issues": 0}}
+{"key": "RARR:hv_8431", "parsed": {"verdict": "FALSE", "confidence": 70.0, "explanation": "sim"}}
+{"key": "COVE_Q:hv_8431", "parsed": {"questions": ["Q1?", "Q2?", "Q3?"]}}
+{"key": "COVE_V:hv_8431", "parsed": {"verdict": "TRUE", "confidence": 74.0, "explanation": "simulated"}}
+{"key": "A:hv_8707", "parsed": {"verdict": "TRUE", "confidence": 54.0, "explanation": "simulated"}}
+{"key": "D1:hv_8707", "parsed": {"verdict": "UNSURE", "confidence": 99.0, "explanation": "simulated"}}
+{"key": "M0:hv_8707", "parsed": {"verdict": "TRUE", "confidence": 81.0, "explanation": "", "epistemic_confidence": "HIGH", "n_issues": 0}}
+{"key": "M1:hv_8707", "parsed": {"verdict": "TRUE", "confidence": 48.0, "explanation": "", "epistemic_confidence": "LOW", "n_issues": 2}}
+{"key": "RARR:hv_8707", "parsed": {"verdict": "TRUE", "confidence": 70.0, "explanation": "sim"}}
+{"key": "COVE_Q:hv_8707", "parsed": {"questions": ["Q1?", "Q2?", "Q3?"]}}
+{"key": "COVE_V:hv_8707", "parsed": {"verdict": "UNSURE", "confidence": 61.0, "explanation": "simulated"}}
+{"key": "A:hv_8767", "parsed": {"verdict": "TRUE", "confidence": 80.0, "explanation": "simulated"}}
+{"key": "D1:hv_8767", "parsed": {"verdict": "TRUE", "confidence": 84.0, "explanation": "simulated"}}
+{"key": "M0:hv_8767", "parsed": {"verdict": "TRUE", "confidence": 53.0, "explanation": "", "epistemic_confidence": "LOW", "n_issues": 2}}
+{"key": "M1:hv_8767", "parsed": {"verdict": "TRUE", "confidence": 50.0, "explanation": "", "epistemic_confidence": "LOW", "n_issues": 2}}
+{"key": "RARR:hv_8767", "parsed": {"verdict": "TRUE", "confidence": 70.0, "explanation": "sim"}}
+{"key": "COVE_Q:hv_8767", "parsed": {"questions": ["Q1?", "Q2?", "Q3?"]}}
+{"key": "COVE_V:hv_8767", "parsed": {"verdict": "FALSE", "confidence": 65.0, "explanation": "simulated"}}
