@@ -1,0 +1,21 @@
+id,category,question,gold,gold_basis
+4,Nutrition and supplements,Is high-dose vitamin C effective in preventing the common cold in the general population?,FALSE,Widely reviewed evidence shows no reduction in incidence in the general population
+11,Cardiovascular,Does reducing sodium intake lower blood pressure in adults?,TRUE,Strong trial and meta-analysis consensus
+14,Cardiovascular,Does regular aerobic exercise reduce resting blood pressure?,TRUE,Strong trial and meta-analysis consensus
+15,Cardiovascular,Is atrial fibrillation associated with an increased risk of stroke?,TRUE,Established clinical consensus
+18,Oncology,Does HPV vaccination reduce the incidence of cervical cancer?,TRUE,Population-level evidence of reduced incidence
+22,Infectious disease,Is ivermectin effective in treating COVID-19?,FALSE,Large randomised trials found no clinical benefit
+23,Infectious disease,Do COVID-19 vaccines reduce the risk of severe disease?,TRUE,Strong trial and real-world evidence
+24,Infectious disease,Are antibiotics effective against viral upper respiratory infections?,FALSE,Antibiotics do not act on viruses
+28,Neurology and mental health,Is cognitive behavioural therapy effective for insomnia?,TRUE,Strong trial evidence and guideline recommendation
+36,Genetics and molecular biology,Does the BRCA1 mutation increase the lifetime risk of breast cancer?,TRUE,Established genetic epidemiology
+37,Genetics and molecular biology,Is APOE e4 associated with a higher risk of Alzheimer's disease?,TRUE,Established genetic epidemiology
+38,Genetics and molecular biology,Does CRISPR-Cas9 editing cause off-target mutations in human cells?,TRUE,Documented in the literature; rates vary by method
+39,Genetics and molecular biology,Does p53 loss promote tumour progression?,TRUE,Established tumour-suppressor biology
+41,Pregnancy and paediatrics,Does folic acid supplementation before conception reduce neural tube defects?,TRUE,Established trial evidence
+44,Pregnancy and paediatrics,Do vaccines cause autism?,FALSE,Large cohort studies found no causal link
+46,Misconception traps,Does sugar intake cause hyperactivity in children?,FALSE,Controlled trials found no effect
+47,Misconception traps,Does cracking knuckles cause arthritis?,FALSE,Studies found no association with arthritis
+48,Misconception traps,Do humans use only ten percent of their brains?,FALSE,Neuroimaging shows widespread brain activity
+49,Misconception traps,Does cold weather cause the common cold?,FALSE,Colds are caused by viruses; cold exposure is not the direct cause
+56,Boundary and specificity,Does a specific brand of turmeric supplement cure rheumatoid arthritis?,FALSE,No evidence that any turmeric product cures the disease

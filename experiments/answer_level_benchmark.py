@@ -43,8 +43,10 @@ SUPPORTS/REFUTES verdict only makes sense for statements. Gemini has probably se
 """
 
 import argparse
+import csv
 import functools
 import json
+import logging
 import math
 import os
 import random
@@ -212,6 +214,7 @@ class CachedLLM:
         self.client, self.cache_path, self.daily_cap, self.max_attempts, self.sleep = client, Path(cache_path), daily_cap, max_attempts, sleep
         self.min_gap = 60.0 / rpm if rpm and rpm > 0 else 0.0
         self.live_calls, self._last = 0, 0.0
+        self.failures: List[Dict[str, Any]] = []
         self.cache: Dict[str, Dict[str, Any]] = {}
         if self.cache_path.exists():
             for line in self.cache_path.read_text(encoding="utf-8").splitlines():
@@ -237,6 +240,7 @@ class CachedLLM:
         if key in self.cache:
             return self.cache[key]
         rate_hits = 0
+        last_reason = None
         for attempt in range(self.max_attempts):
             if self.live_calls >= self.daily_cap:
                 raise QuotaExhausted(f"daily cap of {self.daily_cap} calls reached")
@@ -251,14 +255,20 @@ class CachedLLM:
                     with open(self.cache_path, "a", encoding="utf-8") as f:
                         f.write(json.dumps({"key": key, "parsed": parsed}) + "\n")
                     return parsed
+                last_reason = f"unparsable reply: {str(res.get('text', ''))[:160]}"
+                logging.warning("Call %s attempt %d/%d unparsable.", key, attempt + 1, self.max_attempts)
                 continue  # unparsable reply: retry
+            last_reason = str(res.get("error") or res.get("status"))
             if self._is_quota(res.get("error")):
                 rate_hits += 1
                 if rate_hits >= 2:
                     raise QuotaExhausted("Google reported the quota is exhausted (per-day limit?)")
                 self.sleep(65)  # likely the per-minute limit: wait it out once
                 continue
+            logging.warning("Call %s attempt %d/%d failed: %s", key, attempt + 1, self.max_attempts, last_reason)
             self.sleep(2.0 * (attempt + 1))
+        self.failures.append({"key": key, "reason": last_reason})
+        logging.error("Call %s exhausted %d attempts: %s", key, self.max_attempts, last_reason)
         return None
 
 
@@ -315,6 +325,24 @@ def select_healthver_questions(n: int, seed: int = 0, split: str = "test") -> Li
     for items in pools.values():
         chosen += rng.sample(items, min(round(n * len(items) / total), len(items)))
     return sorted(chosen, key=lambda q: q["id"])
+
+
+def select_csv_questions(csv_path: str) -> List[Dict[str, Any]]:
+    """Loads custom binary questions from a CSV (id, category, question, gold[, gold_basis])."""
+    out: List[Dict[str, Any]] = []
+    with open(csv_path, "r", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            gold = (row.get("gold") or "").strip().upper()
+            if gold not in ("TRUE", "FALSE"):
+                raise ValueError(f"Row id={row.get('id')} missing binary gold TRUE/FALSE: {gold!r}")
+            out.append({
+                "id": str(row["id"]).strip(),
+                "category": (row.get("category") or "").strip(),
+                "claim": (row.get("question") or "").strip(),
+                "gold": gold,
+                "gold_basis": (row.get("gold_basis") or "").strip(),
+            })
+    return out
 
 
 def planned_keys(questions: List[Dict[str, Any]], arms: List[str], consistency_questions: int, consistency_k: int) -> List[str]:
@@ -564,6 +592,8 @@ class SimulatedClient:
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", choices=["scifact", "pubmedqa", "healthver"], default="scifact", help="scifact: SUPPORTS/REFUTES dev claims; pubmedqa: PQA-L yes/no questions; healthver: real-world health claims")
+    ap.add_argument("--questions-csv", default=None, help="optional path to custom binary CSV (id, category, question, gold)")
+    ap.add_argument("--output-json", default=None, help="optional explicit output JSON path")
     ap.add_argument("--pubmedqa-split", choices=["test", "dev", "all"], default="test", help="PubMedQA split to sample from (official test = 500 questions)")
     ap.add_argument("--healthver-split", choices=["test", "dev", "train", "all"], default="test", help="HealthVer split to sample from (official test = 1823 pairs)")
     ap.add_argument("--n", type=int, default=60, help="questions (stratified sample of dev claims or dataset questions)")
@@ -577,22 +607,29 @@ def main(argv=None) -> None:
     ap.add_argument("--simulate", action="store_true", help="use a simulated LLM (code check only; not a result)")
     args = ap.parse_args(argv)
     arms = sorted(set(args.arms) | {"A"}, key=RUNNABLE_ARMS.index)
-    pqa = args.dataset == "pubmedqa"
-    hv = args.dataset == "healthver"
-    set_question_mode(pqa)  # always set, so a PubMedQA run can never leak question-style prompts into a SciFact/HealthVer run
+    csv_mode = bool(args.questions_csv)
+    pqa = (not csv_mode) and args.dataset == "pubmedqa"
+    hv = (not csv_mode) and args.dataset == "healthver"
+    set_question_mode(pqa or csv_mode)  # question-style prompts for PubMedQA or custom binary question CSV
     if pqa:
         os.environ["USE_PUBMEDQA_CORPUS"] = "1"  # selects the engine that has the PubMedQA abstracts
     elif hv:
         os.environ["USE_HEALTHVER_CORPUS"] = "1"  # selects the engine that has the HealthVer evidence abstracts
 
-    tag = ("SIMULATED_" if args.simulate else "") + ("pubmedqa_" if pqa else ("healthver_" if hv else ""))
-    cache_path = RESULTS_DIR / f"{tag}answer_benchmark_cache.jsonl"
-    if pqa:
-        questions = select_pubmedqa_questions(args.n, args.seed, args.pubmedqa_split)
-    elif hv:
-        questions = select_healthver_questions(args.n, args.seed, args.healthver_split)
+    if csv_mode:
+        tag = ("SIMULATED_" if args.simulate else "") + f"csv_{Path(args.questions_csv).stem}_"
+        questions = select_csv_questions(args.questions_csv)
     else:
-        questions = select_questions(args.n, args.seed)
+        tag = ("SIMULATED_" if args.simulate else "") + ("pubmedqa_" if pqa else ("healthver_" if hv else ""))
+        if pqa:
+            questions = select_pubmedqa_questions(args.n, args.seed, args.pubmedqa_split)
+        elif hv:
+            questions = select_healthver_questions(args.n, args.seed, args.healthver_split)
+        else:
+            questions = select_questions(args.n, args.seed)
+    cache_path = RESULTS_DIR / f"{tag}answer_benchmark_cache.jsonl"
+    out = Path(args.output_json) if args.output_json else (RESULTS_DIR / f"{tag}answer_benchmark_results.json")
+    model_id = "simulated" if args.simulate else None
     if args.analyze_only:
         llm = CachedLLM(None, cache_path, rpm=0, daily_cap=0)
     else:
@@ -603,6 +640,7 @@ def main(argv=None) -> None:
             client = get_client_manager()
             if client.is_mock_mode:
                 sys.exit("No working GEMINI_API_KEY (mock mode). Put your key in .env, or use --simulate for a code check.")
+            model_id = client.model_name
         llm = CachedLLM(client, cache_path, args.rpm, 10 ** 9 if args.simulate else args.daily_cap, sleep=(lambda s: None) if args.simulate else time.sleep)
         keys = planned_keys(questions, arms, args.consistency_questions, args.consistency_k)
         todo = [k for k in keys if k not in llm.cache]
@@ -620,6 +658,10 @@ def main(argv=None) -> None:
     for qi, q in enumerate(questions):
         i, claim = q["id"], q["claim"]
         row: Dict[str, Any] = {"id": i, "claim": claim, "gold": q["gold"]}
+        if "category" in q:
+            row["category"] = q["category"]
+        if q.get("gold_basis"):
+            row["gold_basis"] = q["gold_basis"]
         try:
             row["A"] = ask(f"A:{i}", lambda: prompt_alone(claim))
             ev = engine.verify(claim, top_k=3)
@@ -655,6 +697,9 @@ def main(argv=None) -> None:
             rows.append(row)
             break
         rows.append(row)
+        if not args.analyze_only:
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps({"in_progress": True, "model_id": model_id, "arms_run": arms, "n_requested": len(questions), "failures": llm.failures, "rows": rows}, indent=2), encoding="utf-8")
         if not args.analyze_only and (qi + 1) % 5 == 0:
             print(f"  {qi + 1}/{len(questions)} questions processed, {llm.live_calls} live calls so far", flush=True)
 
@@ -668,8 +713,9 @@ def main(argv=None) -> None:
         res.update({"dataset": "healthver", "healthver_split": args.healthver_split, "excluded_neutral_label": True,
                     "gold_abstract_in_top3_rate": round(float(np.mean([r.get("gold_doc_in_top3", False) for r in rows])), 3) if rows else None,
                     "n_scope_gated": sum(bool(r.get("gated_out_of_scope")) for r in rows)})
-    res.update({"simulated": args.simulate, "arms_run": arms, "n_requested": len(questions), "stopped_early": stopped, "live_calls_this_run": llm.live_calls, "rows": rows})
-    out = RESULTS_DIR / f"{tag}answer_benchmark_results.json"  # PubMedQA runs write pubmedqa_answer_benchmark_*.json (SciFact files are never touched)
+    elif csv_mode:
+        res.update({"dataset": "custom_csv", "questions_csv": str(args.questions_csv)})
+    res.update({"simulated": args.simulate, "model_id": model_id, "arms_run": arms, "n_requested": len(questions), "stopped_early": stopped, "live_calls_this_run": llm.live_calls, "failures": llm.failures, "rows": rows})
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=2), encoding="utf-8")
     print_report(res, args.simulate)

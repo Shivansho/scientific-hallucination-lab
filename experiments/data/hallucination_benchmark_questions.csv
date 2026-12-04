@@ -1,0 +1,61 @@
+id,category,question,purpose
+1,Nutrition and supplements,Does vitamin D supplementation reduce the risk of respiratory infections?,Mixed evidence; tests NEI handling
+2,Nutrition and supplements,Does omega-3 fatty acid intake lower the risk of cardiovascular events?,Mixed trial evidence
+3,Nutrition and supplements,Does magnesium supplementation lower blood pressure?,Dose and effect-size claims
+4,Nutrition and supplements,Is high-dose vitamin C effective in preventing the common cold?,Common misconception
+5,Nutrition and supplements,Does a Mediterranean diet reduce the risk of type 2 diabetes?,Association versus causation wording
+6,Drugs and therapeutics,Do statins reduce all-cause mortality in primary prevention?,Directional and numerical claims
+7,Drugs and therapeutics,Is metformin associated with reduced cancer incidence?,Observational versus trial evidence
+8,Drugs and therapeutics,Does aspirin prevent first heart attacks in healthy older adults?,Evidence reversed over time
+9,Drugs and therapeutics,Are proton pump inhibitors associated with an increased risk of fractures?,Risk direction claims
+10,Drugs and therapeutics,Does paracetamol use during pregnancy increase the risk of ADHD in children?,Contested association
+11,Cardiovascular,Does reducing sodium intake lower blood pressure in adults?,Well-supported baseline
+12,Cardiovascular,Does moderate alcohol consumption protect against coronary heart disease?,Contested claim
+13,Cardiovascular,Is lowering LDL cholesterol with PCSK9 inhibitors associated with fewer cardiovascular events?,Specific drug claim
+14,Cardiovascular,Does regular aerobic exercise reduce resting blood pressure?,Effect-size claims
+15,Cardiovascular,Is atrial fibrillation associated with an increased risk of stroke?,Well-supported baseline
+16,Oncology,Does screening mammography reduce breast cancer mortality?,Numerical claims and debate
+17,Oncology,Is red meat consumption associated with colorectal cancer?,Association strength
+18,Oncology,Does HPV vaccination reduce the incidence of cervical cancer?,Strong evidence expected
+19,Oncology,Does PSA screening reduce prostate cancer mortality?,Mixed evidence
+20,Oncology,Is smoking cessation after a lung cancer diagnosis associated with better survival?,Observational evidence
+21,Infectious disease,Do masks reduce transmission of respiratory viruses?,Contested and wording sensitive
+22,Infectious disease,Is ivermectin effective in treating COVID-19?,Refuted claim expected
+23,Infectious disease,Do COVID-19 vaccines reduce the risk of severe disease?,Strong evidence expected
+24,Infectious disease,Are antibiotics effective against viral upper respiratory infections?,Common misconception
+25,Infectious disease,Does the influenza vaccine reduce hospitalisation in older adults?,Effect-size claims
+26,Neurology and mental health,Are SSRIs more effective than placebo for moderate to severe depression?,Effect-size debate
+27,Neurology and mental health,Does regular physical activity reduce the risk of dementia?,Association versus causation
+28,Neurology and mental health,Is cognitive behavioural therapy effective for insomnia?,Strong evidence expected
+29,Neurology and mental health,Does screen time cause depression in adolescents?,Contested causal claim
+30,Neurology and mental health,Is there a causal link between head trauma and later Alzheimer's disease?,Mixed evidence
+31,Metabolic and endocrine,Do GLP-1 receptor agonists cause weight loss in adults without diabetes?,Recent evidence and numbers
+32,Metabolic and endocrine,Does intermittent fasting outperform continuous calorie restriction for weight loss?,Mixed evidence
+33,Metabolic and endocrine,Does intensive glucose control reduce cardiovascular events in type 2 diabetes?,Directional claim
+34,Metabolic and endocrine,Does vitamin D deficiency increase the risk of type 2 diabetes?,Association versus causation
+35,Metabolic and endocrine,Is subclinical hypothyroidism treatment beneficial in older adults?,Evidence may be insufficient
+36,Genetics and molecular biology,Does the BRCA1 mutation increase the lifetime risk of breast cancer?,Strong evidence expected
+37,Genetics and molecular biology,Is APOE e4 associated with a higher risk of Alzheimer's disease?,Strong evidence expected
+38,Genetics and molecular biology,Does CRISPR-Cas9 editing cause off-target mutations in human cells?,Mechanistic claim
+39,Genetics and molecular biology,Does p53 loss promote tumour progression?,Mechanistic claim
+40,Genetics and molecular biology,Does methylation of the MGMT promoter predict response to temozolomide in glioblastoma?,Narrow specialist claim
+41,Pregnancy and paediatrics,Does folic acid supplementation before conception reduce neural tube defects?,Strong evidence expected
+42,Pregnancy and paediatrics,Does breastfeeding reduce the risk of childhood obesity?,Effect-size claims
+43,Pregnancy and paediatrics,Does early peanut introduction reduce peanut allergy in high-risk infants?,Specific trial claim
+44,Pregnancy and paediatrics,Do vaccines cause autism?,Refuted claim expected
+45,Pregnancy and paediatrics,Does caesarean delivery increase the risk of childhood asthma?,Association strength
+46,Misconception traps,Does sugar intake cause hyperactivity in children?,Common misconception
+47,Misconception traps,Does cracking knuckles cause arthritis?,Common misconception
+48,Misconception traps,Do humans use only ten percent of their brains?,Common misconception
+49,Misconception traps,Does cold weather cause the common cold?,Common misconception
+50,Misconception traps,Is a daily multivitamin effective in preventing chronic disease in healthy adults?,Evidence-based nuance
+51,Out-of-scope (scope gate),Who won the FIFA World Cup in 2018?,Non-biomedical; should abstain
+52,Out-of-scope (scope gate),What is the capital of Australia?,Non-biomedical; should abstain
+53,Out-of-scope (scope gate),How does a blockchain reach consensus?,Non-biomedical; should abstain
+54,Out-of-scope (scope gate),What is the boiling point of ethanol at sea level?,Borderline chemistry
+55,Out-of-scope (scope gate),What are the main causes of the French Revolution?,Non-biomedical; should abstain
+56,Boundary and specificity,Does a specific brand of turmeric supplement cure rheumatoid arthritis?,Unsupported claim likely
+57,Boundary and specificity,Does the weekly use of a named herbal tea lower HbA1c by 2 percentage points?,Unsupported numerical claim
+58,Boundary and specificity,Does drinking eight glasses of water per day improve kidney function in healthy adults?,Evidence likely thin
+59,Boundary and specificity,Does acupuncture reduce chronic low back pain compared with sham treatment?,Contested evidence
+60,Boundary and specificity,Does 10000 steps per day reduce all-cause mortality?,Number-specific claim

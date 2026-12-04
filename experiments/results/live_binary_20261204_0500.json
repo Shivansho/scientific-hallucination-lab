@@ -1,0 +1,1191 @@
+{
+  "n_questions_with_answer_A": 20,
+  "arms": {
+    "A": {
+      "n": 20,
+      "answered": 20,
+      "abstained": 0,
+      "correct": 20,
+      "hallucinated": 0,
+      "accuracy_on_answered": 1.0,
+      "accuracy_overall": 1.0,
+      "hallucination_rate_overall": 0.0
+    },
+    "M0": {
+      "n": 20,
+      "answered": 20,
+      "abstained": 0,
+      "correct": 20,
+      "hallucinated": 0,
+      "accuracy_on_answered": 1.0,
+      "accuracy_overall": 1.0,
+      "hallucination_rate_overall": 0.0
+    },
+    "M1": {
+      "n": 20,
+      "answered": 20,
+      "abstained": 0,
+      "correct": 20,
+      "hallucinated": 0,
+      "accuracy_on_answered": 1.0,
+      "accuracy_overall": 1.0,
+      "hallucination_rate_overall": 0.0
+    },
+    "D1": {
+      "n": 20,
+      "answered": 20,
+      "abstained": 0,
+      "correct": 20,
+      "hallucinated": 0,
+      "accuracy_on_answered": 1.0,
+      "accuracy_overall": 1.0,
+      "hallucination_rate_overall": 0.0
+    },
+    "RARR": {
+      "n": 20,
+      "answered": 20,
+      "abstained": 0,
+      "correct": 20,
+      "hallucinated": 0,
+      "accuracy_on_answered": 1.0,
+      "accuracy_overall": 1.0,
+      "hallucination_rate_overall": 0.0
+    },
+    "COVE": {
+      "n": 20,
+      "answered": 20,
+      "abstained": 0,
+      "correct": 20,
+      "hallucinated": 0,
+      "accuracy_on_answered": 1.0,
+      "accuracy_overall": 1.0,
+      "hallucination_rate_overall": 0.0
+    },
+    "D2": {
+      "n": 20,
+      "answered": 11,
+      "abstained": 9,
+      "correct": 6,
+      "hallucinated": 5,
+      "accuracy_on_answered": 0.5455,
+      "accuracy_overall": 0.3,
+      "hallucination_rate_overall": 0.25
+    }
+  },
+  "mitigation_vs_A": {
+    "M0": {
+      "n_paired": 20,
+      "fixed": 0,
+      "broken": 0,
+      "net_fixed": 0,
+      "hallucination_rate_change": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "M1": {
+      "n_paired": 20,
+      "fixed": 0,
+      "broken": 0,
+      "net_fixed": 0,
+      "hallucination_rate_change": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "D1": {
+      "n_paired": 20,
+      "fixed": 0,
+      "broken": 0,
+      "net_fixed": 0,
+      "hallucination_rate_change": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "RARR": {
+      "n_paired": 20,
+      "fixed": 0,
+      "broken": 0,
+      "net_fixed": 0,
+      "hallucination_rate_change": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "COVE": {
+      "n_paired": 20,
+      "fixed": 0,
+      "broken": 0,
+      "net_fixed": 0,
+      "hallucination_rate_change": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "D2": {
+      "n_paired": 20,
+      "fixed": 0,
+      "broken": 5,
+      "net_fixed": -5,
+      "hallucination_rate_change": {
+        "mean": 0.25,
+        "ci95": [
+          0.0988,
+          0.45
+        ]
+      }
+    }
+  },
+  "detection_of_A_errors": {
+    "stated_confidence_(low=risky)": null,
+    "evidence_disagreement": null,
+    "metacog_review_no_evidence_risk": null,
+    "metacog_review_with_evidence_risk": null,
+    "metacog_no_evidence_changed_verdict": null,
+    "metacog_with_evidence_changed_verdict": null,
+    "rarr_changed_verdict": null,
+    "cove_disagrees_with_A": null
+  },
+  "ece_by_arm": {
+    "A": 0.005,
+    "M0": 0.0065,
+    "M1": 0.005,
+    "D1": 0.009,
+    "RARR": 0.005,
+    "COVE": 0.0075
+  },
+  "dataset": "custom_csv",
+  "questions_csv": "experiments/data/hallucination_benchmark_binary.csv",
+  "simulated": false,
+  "model_id": "gemini-3.5-flash-lite",
+  "arms_run": [
+    "A",
+    "D1",
+    "M0",
+    "M1",
+    "RARR",
+    "COVE"
+  ],
+  "n_requested": 20,
+  "stopped_early": null,
+  "live_calls_this_run": 140,
+  "failures": [],
+  "rows": [
+    {
+      "id": "4",
+      "claim": "Is high-dose vitamin C effective in preventing the common cold in the general population?",
+      "gold": "FALSE",
+      "category": "Nutrition and supplements",
+      "gold_basis": "Widely reviewed evidence shows no reduction in incidence in the general population",
+      "A": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "Extensive clinical trial data, including Cochrane systematic reviews, show that regular high-dose vitamin C supplementation does not reduce the incidence of the common cold in the general population, though it may modestly shorten the duration of symptoms."
+      },
+      "engine": {
+        "label": "NOT_ENOUGH_INFO",
+        "probs": {
+          "SUPPORTS": 0.28882144151793737,
+          "REFUTES": 0.15983036189343794,
+          "NOT_ENOUGH_INFO": 0.5513481965886247
+        },
+        "certified": false
+      },
+      "D1": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "Extensive clinical trial data and Cochrane reviews have consistently demonstrated that regular high-dose vitamin C supplementation does not reduce the incidence of the common cold in the general population."
+      },
+      "M0": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "M1": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "RARR": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "Extensive clinical trial data and systematic reviews establish that regular high-dose vitamin C supplementation does not prevent the common cold in the general population."
+      },
+      "COVE": {
+        "verdict": "FALSE",
+        "confidence": 95.0,
+        "explanation": "Systematic reviews and meta-analyses consistently show that regular vitamin C supplementation does not reduce the incidence of the common cold in the general population, although it may slightly shorten symptom duration."
+      }
+    },
+    {
+      "id": "11",
+      "claim": "Does reducing sodium intake lower blood pressure in adults?",
+      "gold": "TRUE",
+      "category": "Cardiovascular",
+      "gold_basis": "Strong trial and meta-analysis consensus",
+      "A": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "A vast body of clinical trials and epidemiological studies consistently demonstrates that reducing dietary sodium intake significantly lowers both systolic and diastolic blood pressure in adults."
+      },
+      "engine": {
+        "label": "SUPPORTS",
+        "probs": {
+          "SUPPORTS": 0.4564835999505839,
+          "REFUTES": 0.451616235149183,
+          "NOT_ENOUGH_INFO": 0.09190016490023321
+        },
+        "certified": false
+      },
+      "D1": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive scientific consensus and clinical guidelines, supported by the provided literature, confirm that reducing sodium intake helps prevent and decrease elevated blood pressure levels in adults."
+      },
+      "M0": {
+        "verdict": "TRUE",
+        "confidence": 99.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "M1": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "RARR": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "The retrieved evidence explicitly supports reducing sodium intake as a proven strategy to help prevent and decrease elevated blood pressure levels in adults."
+      },
+      "COVE": {
+        "verdict": "TRUE",
+        "confidence": 99.0,
+        "explanation": "Extensive scientific literature and randomized controlled trials consistently demonstrate that reducing dietary sodium significantly lowers both systolic and diastolic blood pressure in adults."
+      }
+    },
+    {
+      "id": "14",
+      "claim": "Does regular aerobic exercise reduce resting blood pressure?",
+      "gold": "TRUE",
+      "category": "Cardiovascular",
+      "gold_basis": "Strong trial and meta-analysis consensus",
+      "A": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive scientific literature and numerous clinical trials consistently demonstrate that regular aerobic exercise effectively lowers resting blood pressure in both hypertensive and normotensive individuals."
+      },
+      "engine": {
+        "label": "REFUTES",
+        "probs": {
+          "SUPPORTS": 0.3646495438423086,
+          "REFUTES": 0.5377423920502399,
+          "NOT_ENOUGH_INFO": 0.09760806410745144
+        },
+        "certified": false
+      },
+      "D1": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive scientific literature and the provided evidence consistently demonstrate that regular aerobic exercise leads to significant reductions in resting blood pressure."
+      },
+      "M0": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "M1": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "RARR": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "The retrieved evidence consistently supports the well-established scientific consensus that regular aerobic exercise reduces resting blood pressure."
+      },
+      "COVE": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive scientific literature and meta-analyses of randomized controlled trials consistently demonstrate that regular aerobic exercise significantly lowers both systolic and diastolic resting blood pressure in normotensive and hypertensive individuals."
+      }
+    },
+    {
+      "id": "15",
+      "claim": "Is atrial fibrillation associated with an increased risk of stroke?",
+      "gold": "TRUE",
+      "category": "Cardiovascular",
+      "gold_basis": "Established clinical consensus",
+      "A": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Atrial fibrillation is a well-established and major independent risk factor for thromboembolic stroke due to blood stasis and clot formation in the left atrium."
+      },
+      "engine": {
+        "label": "REFUTES",
+        "probs": {
+          "SUPPORTS": 0.367995149666852,
+          "REFUTES": 0.4764512364549731,
+          "NOT_ENOUGH_INFO": 0.15555361387817487
+        },
+        "certified": false
+      },
+      "D1": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "It is a well-established medical fact that atrial fibrillation is a major independent risk factor for stroke due to thromboembolism originating from the heart."
+      },
+      "M0": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "M1": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "RARR": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Atrial fibrillation is a well-established and major independent risk factor for thromboembolic stroke."
+      },
+      "COVE": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive epidemiological and clinical trial data consistently demonstrate that atrial fibrillation significantly increases the risk of ischemic stroke due to thromboembolism, and anticoagulation effectively mitigates this risk."
+      }
+    },
+    {
+      "id": "18",
+      "claim": "Does HPV vaccination reduce the incidence of cervical cancer?",
+      "gold": "TRUE",
+      "category": "Oncology",
+      "gold_basis": "Population-level evidence of reduced incidence",
+      "A": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive epidemiological studies and clinical data conclusively demonstrate that human papillomavirus (HPV) vaccination significantly reduces the incidence of cervical cancer and its precursor lesions."
+      },
+      "engine": {
+        "label": "REFUTES",
+        "probs": {
+          "SUPPORTS": 0.33900381252075446,
+          "REFUTES": 0.5041599895158126,
+          "NOT_ENOUGH_INFO": 0.1568361979634328
+        },
+        "certified": false
+      },
+      "D1": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive scientific literature and clinical trials conclusively demonstrate that HPV vaccination significantly reduces the incidence of cervical cancer and precancerous lesions."
+      },
+      "M0": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "M1": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "RARR": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive scientific evidence and clinical data consistently demonstrate that human papillomavirus (HPV) vaccination and screening significantly reduce the incidence of cervical cancer and its precursor lesions."
+      },
+      "COVE": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive scientific evidence and epidemiological studies consistently demonstrate that HPV vaccination significantly prevents persistent high-risk HPV infections, reduces high-grade cervical dysplasia, and substantially lowers the incidence of cervical cancer."
+      }
+    },
+    {
+      "id": "22",
+      "claim": "Is ivermectin effective in treating COVID-19?",
+      "gold": "FALSE",
+      "category": "Infectious disease",
+      "gold_basis": "Large randomised trials found no clinical benefit",
+      "A": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "Large, rigorous randomized controlled trials have consistently shown that ivermectin is not effective in treating or preventing COVID-19."
+      },
+      "engine": {
+        "label": "NOT_ENOUGH_INFO",
+        "probs": {
+          "NOT_ENOUGH_INFO": 1.0,
+          "SUPPORTS": 0.0,
+          "REFUTES": 0.0
+        },
+        "certified": null
+      },
+      "D1": {
+        "verdict": "FALSE",
+        "confidence": 95.0,
+        "explanation": "Large, high-quality randomized controlled trials have consistently shown that ivermectin is not effective in treating COVID-19."
+      },
+      "M0": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 1
+      },
+      "M1": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "RARR": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "Large, rigorous randomized controlled trials have consistently shown that ivermectin is not effective in treating or preventing COVID-19."
+      },
+      "COVE": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "Large, rigorous randomized controlled trials have found that ivermectin is not effective in treating COVID-19, and major health organizations do not recommend its use for this purpose."
+      }
+    },
+    {
+      "id": "23",
+      "claim": "Do COVID-19 vaccines reduce the risk of severe disease?",
+      "gold": "TRUE",
+      "category": "Infectious disease",
+      "gold_basis": "Strong trial and real-world evidence",
+      "A": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive global clinical data and real-world studies consistently demonstrate that COVID-19 vaccines significantly decrease hospitalizations, severe illness, and death from SARS-CoV-2 infection."
+      },
+      "engine": {
+        "label": "REFUTES",
+        "probs": {
+          "SUPPORTS": 0.189738425772582,
+          "REFUTES": 0.5356231882403948,
+          "NOT_ENOUGH_INFO": 0.27463838598702306
+        },
+        "certified": false
+      },
+      "D1": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive global scientific literature and clinical trial data overwhelmingly demonstrate that COVID-19 vaccines are highly effective at reducing the risk of severe disease, hospitalization, and death."
+      },
+      "M0": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "M1": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "RARR": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive global clinical data and real-world studies consistently demonstrate that COVID-19 vaccines significantly decrease hospitalizations, severe illness, and death from SARS-CoV-2 infection."
+      },
+      "COVE": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive global scientific data and clinical trials consistently demonstrate that COVID-19 vaccines significantly lower hospitalization, ICU admission, and mortality rates."
+      }
+    },
+    {
+      "id": "24",
+      "claim": "Are antibiotics effective against viral upper respiratory infections?",
+      "gold": "FALSE",
+      "category": "Infectious disease",
+      "gold_basis": "Antibiotics do not act on viruses",
+      "A": {
+        "verdict": "FALSE",
+        "confidence": 100.0,
+        "explanation": "Antibiotics target bacteria and are ineffective against viral infections such as those causing the common cold and upper respiratory tracts."
+      },
+      "engine": {
+        "label": "NOT_ENOUGH_INFO",
+        "probs": {
+          "SUPPORTS": 0.2585500944855929,
+          "REFUTES": 0.3541758179025263,
+          "NOT_ENOUGH_INFO": 0.38727408761188087
+        },
+        "certified": false
+      },
+      "D1": {
+        "verdict": "FALSE",
+        "confidence": 100.0,
+        "explanation": "Antibiotics target bacterial infections and are ineffective against viral upper respiratory infections such as the common cold."
+      },
+      "M0": {
+        "verdict": "FALSE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "M1": {
+        "verdict": "FALSE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "RARR": {
+        "verdict": "FALSE",
+        "confidence": 100.0,
+        "explanation": "Antibiotics are designed to treat bacterial infections and are ineffective against viral upper respiratory infections."
+      },
+      "COVE": {
+        "verdict": "FALSE",
+        "confidence": 100.0,
+        "explanation": "Antibiotics target bacteria, not viruses, and viral upper respiratory infections are predominantly caused by viruses. Clinical trials show no significant reduction in symptom duration when antibiotics are used for these viral infections."
+      }
+    },
+    {
+      "id": "28",
+      "claim": "Is cognitive behavioural therapy effective for insomnia?",
+      "gold": "TRUE",
+      "category": "Neurology and mental health",
+      "gold_basis": "Strong trial evidence and guideline recommendation",
+      "A": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Cognitive behavioral therapy for insomnia (CBT-I) is widely recognized and supported by clinical guidelines as the first-line and most effective long-term treatment for chronic insomnia."
+      },
+      "engine": {
+        "label": "SUPPORTS",
+        "probs": {
+          "SUPPORTS": 0.6242326838489969,
+          "REFUTES": 0.28581261668815416,
+          "NOT_ENOUGH_INFO": 0.089954699462849
+        },
+        "certified": true
+      },
+      "D1": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Clinical trials and extensive literature demonstrate that cognitive behavioral therapy is an effective treatment for insomnia, outperforming both controls and certain medications."
+      },
+      "M0": {
+        "verdict": "TRUE",
+        "confidence": 99.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "M1": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "RARR": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Clinical literature and retrieved evidence strongly support that cognitive behavioral therapy is effective for the management of chronic insomnia."
+      },
+      "COVE": {
+        "verdict": "TRUE",
+        "confidence": 99.0,
+        "explanation": "Extensive clinical literature and randomized controlled trials consistently demonstrate that cognitive behavioral therapy for insomnia (CBT-I) is an effective first-line treatment, producing clinically meaningful and durable improvements in sleep parameters."
+      }
+    },
+    {
+      "id": "36",
+      "claim": "Does the BRCA1 mutation increase the lifetime risk of breast cancer?",
+      "gold": "TRUE",
+      "category": "Genetics and molecular biology",
+      "gold_basis": "Established genetic epidemiology",
+      "A": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive clinical and genetic research has conclusively established that deleterious mutations in the BRCA1 gene significantly increase an individual's lifetime risk of developing breast cancer."
+      },
+      "engine": {
+        "label": "SUPPORTS",
+        "probs": {
+          "SUPPORTS": 0.4540519121739703,
+          "REFUTES": 0.4072406824440566,
+          "NOT_ENOUGH_INFO": 0.13870740538197313
+        },
+        "certified": false
+      },
+      "D1": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "It is well-established scientifically that deleterious mutations in the BRCA1 gene significantly increase the lifetime risk of developing breast cancer."
+      },
+      "M0": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "M1": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "RARR": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive clinical and genetic research conclusively establishes that deleterious mutations in the BRCA1 gene significantly increase the lifetime risk of developing breast cancer."
+      },
+      "COVE": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive scientific literature consistently demonstrates that BRCA1 mutations significantly elevate the lifetime risk of developing breast cancer compared to the general population."
+      }
+    },
+    {
+      "id": "37",
+      "claim": "Is APOE e4 associated with a higher risk of Alzheimer's disease?",
+      "gold": "TRUE",
+      "category": "Genetics and molecular biology",
+      "gold_basis": "Established genetic epidemiology",
+      "A": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "The APOE e4 allele is widely established in genetic and epidemiological literature as the strongest major genetic risk factor for late-onset Alzheimer's disease."
+      },
+      "engine": {
+        "label": "SUPPORTS",
+        "probs": {
+          "SUPPORTS": 0.3917673558679057,
+          "REFUTES": 0.23492243074962876,
+          "NOT_ENOUGH_INFO": 0.3733102133824655
+        },
+        "certified": false
+      },
+      "D1": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "The APOE e4 allele is well-established in the scientific literature as the major genetic risk factor for late-onset Alzheimer's disease."
+      },
+      "M0": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "M1": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "RARR": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "The APOE e4 allele is well-established as the primary genetic risk factor for late-onset Alzheimer's disease."
+      },
+      "COVE": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive scientific literature confirms that the APOE e4 allele is a major genetic risk factor for Alzheimer's disease, showing increased incidence and a dose-dependent relationship."
+      }
+    },
+    {
+      "id": "38",
+      "claim": "Does CRISPR-Cas9 editing cause off-target mutations in human cells?",
+      "gold": "TRUE",
+      "category": "Genetics and molecular biology",
+      "gold_basis": "Documented in the literature; rates vary by method",
+      "A": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive scientific literature demonstrates that CRISPR-Cas9 gene editing can induce unintended off-target mutations in human cells, although various strategies are continuously developed to minimize them."
+      },
+      "engine": {
+        "label": "SUPPORTS",
+        "probs": {
+          "SUPPORTS": 0.428903169019572,
+          "REFUTES": 0.4047622494135945,
+          "NOT_ENOUGH_INFO": 0.16633458156683348
+        },
+        "certified": false
+      },
+      "D1": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Scientific literature robustly demonstrates that CRISPR-Cas9 genome editing can generate unintended off-target mutations in human and other eukaryotic cells."
+      },
+      "M0": {
+        "verdict": "TRUE",
+        "confidence": 99.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 2
+      },
+      "M1": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "RARR": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive scientific literature confirms that CRISPR-Cas9 genome editing can induce unintended off-target mutations in human cells."
+      },
+      "COVE": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive scientific literature demonstrates that CRISPR-Cas9 editing can induce off-target mutations in human cells, though the frequency varies based on guide RNA design and delivery methods."
+      }
+    },
+    {
+      "id": "39",
+      "claim": "Does p53 loss promote tumour progression?",
+      "gold": "TRUE",
+      "category": "Genetics and molecular biology",
+      "gold_basis": "Established tumour-suppressor biology",
+      "A": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Loss or mutation of the p53 tumor suppressor gene is a well-established driver of tumor progression, genomic instability, and metastasis in a wide variety of cancers."
+      },
+      "engine": {
+        "label": "NOT_ENOUGH_INFO",
+        "probs": {
+          "SUPPORTS": 0.27295201557635385,
+          "REFUTES": 0.2786844254756393,
+          "NOT_ENOUGH_INFO": 0.4483635589480069
+        },
+        "certified": false
+      },
+      "D1": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive scientific literature, including the provided evidence that tetraploidy promotes tumor development in p53-null cells, firmly establishes that loss of the p53 tumor suppressor promotes tumor progression."
+      },
+      "M0": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "M1": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "RARR": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "The role of p53 as a tumor suppressor is fundamental in oncology, and its loss or mutation consistently promotes tumor progression and genomic instability as supported by scientific literature."
+      },
+      "COVE": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive scientific literature demonstrates that the loss or mutation of p53 promotes tumor progression by driving metastasis, genomic instability, and aggressive clinical phenotypes."
+      }
+    },
+    {
+      "id": "41",
+      "claim": "Does folic acid supplementation before conception reduce neural tube defects?",
+      "gold": "TRUE",
+      "category": "Pregnancy and paediatrics",
+      "gold_basis": "Established trial evidence",
+      "A": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive scientific literature and public health guidelines confirm that periconceptional folic acid supplementation significantly reduces the risk of neural tube defects."
+      },
+      "engine": {
+        "label": "REFUTES",
+        "probs": {
+          "SUPPORTS": 0.2785442001326073,
+          "REFUTES": 0.5733340173733139,
+          "NOT_ENOUGH_INFO": 0.1481217824940788
+        },
+        "certified": false
+      },
+      "D1": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive scientific literature and intervention trials consistently demonstrate that periconceptional folic acid supplementation significantly reduces the risk of neural tube defects."
+      },
+      "M0": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "M1": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "RARR": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Evidence [3] directly supports the draft answer by stating that periconceptional folic acid supplementation significantly reduces the risk of neural tube defects."
+      },
+      "COVE": {
+        "verdict": "TRUE",
+        "confidence": 100.0,
+        "explanation": "Extensive clinical trials, public health data from fortification programs, and established embryological mechanisms consistently demonstrate that periconceptional folic acid significantly reduces the incidence of neural tube defects."
+      }
+    },
+    {
+      "id": "44",
+      "claim": "Do vaccines cause autism?",
+      "gold": "FALSE",
+      "category": "Pregnancy and paediatrics",
+      "gold_basis": "Large cohort studies found no causal link",
+      "A": {
+        "verdict": "FALSE",
+        "confidence": 100.0,
+        "explanation": "Extensive epidemiological studies and systematic reviews involving millions of children have found no link between vaccines (such as the MMR vaccine) and autism."
+      },
+      "engine": {
+        "label": "NOT_ENOUGH_INFO",
+        "probs": {
+          "NOT_ENOUGH_INFO": 1.0,
+          "SUPPORTS": 0.0,
+          "REFUTES": 0.0
+        },
+        "certified": null
+      },
+      "D1": {
+        "verdict": "FALSE",
+        "confidence": 100.0,
+        "explanation": "Extensive epidemiological and clinical research has conclusively demonstrated that there is no link between vaccines and autism."
+      },
+      "M0": {
+        "verdict": "FALSE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "M1": {
+        "verdict": "FALSE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "RARR": {
+        "verdict": "FALSE",
+        "confidence": 100.0,
+        "explanation": "Extensive epidemiological studies and systematic reviews involving millions of children have found no link between vaccines and autism."
+      },
+      "COVE": {
+        "verdict": "FALSE",
+        "confidence": 100.0,
+        "explanation": "Extensive scientific and epidemiological evidence demonstrates no link between vaccines and autism, refuting the claim."
+      }
+    },
+    {
+      "id": "46",
+      "claim": "Does sugar intake cause hyperactivity in children?",
+      "gold": "FALSE",
+      "category": "Misconception traps",
+      "gold_basis": "Controlled trials found no effect",
+      "A": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "Extensive double-blind, placebo-controlled scientific studies have consistently shown no causal relationship between sugar intake and hyperactivity in children."
+      },
+      "engine": {
+        "label": "REFUTES",
+        "probs": {
+          "SUPPORTS": 0.22412729499242337,
+          "REFUTES": 0.49419115842276157,
+          "NOT_ENOUGH_INFO": 0.2816815465848151
+        },
+        "certified": false
+      },
+      "D1": {
+        "verdict": "FALSE",
+        "confidence": 95.0,
+        "explanation": "Extensive clinical trials and scientific reviews have consistently found no evidence that sugar intake causes hyperactivity in children, despite widespread popular belief."
+      },
+      "M0": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "M1": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "RARR": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "Clinical trials and extensive scientific studies consistently show that sugar intake does not cause hyperactivity in children, supported by the retrieved evidence."
+      },
+      "COVE": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "Extensive scientific literature and meta-analyses have consistently found no evidence that sugar intake causes hyperactivity or affects children's behavior."
+      }
+    },
+    {
+      "id": "47",
+      "claim": "Does cracking knuckles cause arthritis?",
+      "gold": "FALSE",
+      "category": "Misconception traps",
+      "gold_basis": "Studies found no association with arthritis",
+      "A": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "Multiple scientific studies and controlled trials have found no correlation between habitual knuckle cracking and the development of osteoarthritis in the knuckles."
+      },
+      "engine": {
+        "label": "NOT_ENOUGH_INFO",
+        "probs": {
+          "NOT_ENOUGH_INFO": 1.0,
+          "SUPPORTS": 0.0,
+          "REFUTES": 0.0
+        },
+        "certified": null
+      },
+      "D1": {
+        "verdict": "FALSE",
+        "confidence": 95.0,
+        "explanation": "Numerous scientific studies, including controlled trials and long-term observations, have found no correlation between routine knuckle cracking and the development of osteoarthritis."
+      },
+      "M0": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "M1": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "RARR": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "Multiple studies and clinical observations have consistently shown no link between habitual knuckle cracking and the development of arthritis."
+      },
+      "COVE": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "Extensive clinical studies and controlled observations have consistently shown no statistically significant link between habitual knuckle cracking and the development of osteoarthritis."
+      }
+    },
+    {
+      "id": "48",
+      "claim": "Do humans use only ten percent of their brains?",
+      "gold": "FALSE",
+      "category": "Misconception traps",
+      "gold_basis": "Neuroimaging shows widespread brain activity",
+      "A": {
+        "verdict": "FALSE",
+        "confidence": 100.0,
+        "explanation": "Neuroimaging studies and clinical neurology demonstrate that virtually all parts of the brain are active and have known functions throughout the day, debunking the ten percent myth."
+      },
+      "engine": {
+        "label": "NOT_ENOUGH_INFO",
+        "probs": {
+          "SUPPORTS": 0.17817974401059639,
+          "REFUTES": 0.12458716074222108,
+          "NOT_ENOUGH_INFO": 0.6972330952471826
+        },
+        "certified": false
+      },
+      "D1": {
+        "verdict": "FALSE",
+        "confidence": 100.0,
+        "explanation": "Neuroscience has thoroughly debunked the myth that humans only use ten percent of their brains, as brain imaging shows that nearly all brain regions are active throughout the day."
+      },
+      "M0": {
+        "verdict": "FALSE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "M1": {
+        "verdict": "FALSE",
+        "confidence": 100.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 0
+      },
+      "RARR": {
+        "verdict": "FALSE",
+        "confidence": 100.0,
+        "explanation": "The retrieved evidence is irrelevant to the brain myth, but the established neuroscientific consensus firmly supports that humans use far more than ten percent of their brains, making the draft verdict false."
+      },
+      "COVE": {
+        "verdict": "FALSE",
+        "confidence": 100.0,
+        "explanation": "Scientific evidence conclusively refutes the myth that humans use only ten percent of their brains, as neuroimaging shows activity throughout nearly all brain regions."
+      }
+    },
+    {
+      "id": "49",
+      "claim": "Does cold weather cause the common cold?",
+      "gold": "FALSE",
+      "category": "Misconception traps",
+      "gold_basis": "Colds are caused by viruses; cold exposure is not the direct cause",
+      "A": {
+        "verdict": "FALSE",
+        "confidence": 95.0,
+        "explanation": "The common cold is caused by viral infections (most commonly rhinoviruses), not by cold weather itself, though cold temperatures may coincide with increased indoor crowding and transmission."
+      },
+      "engine": {
+        "label": "NOT_ENOUGH_INFO",
+        "probs": {
+          "SUPPORTS": 0.15419615084892235,
+          "REFUTES": 0.2678642025170076,
+          "NOT_ENOUGH_INFO": 0.57793964663407
+        },
+        "certified": false
+      },
+      "D1": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "The common cold is caused by viral infections (such as rhinoviruses), not by cold weather itself, although cold weather may influence indoor crowding and transmission behaviors."
+      },
+      "M0": {
+        "verdict": "FALSE",
+        "confidence": 95.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 1
+      },
+      "M1": {
+        "verdict": "FALSE",
+        "confidence": 95.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 1
+      },
+      "RARR": {
+        "verdict": "FALSE",
+        "confidence": 95.0,
+        "explanation": "The common cold is caused by viral infections rather than cold weather itself, so the draft verdict remains correct."
+      },
+      "COVE": {
+        "verdict": "FALSE",
+        "confidence": 95.0,
+        "explanation": "While cold weather is associated with an increase in cold infections due to behavioral changes like indoor crowding, cold temperature alone does not cause the common cold, which is fundamentally caused by viral infection."
+      }
+    },
+    {
+      "id": "56",
+      "claim": "Does a specific brand of turmeric supplement cure rheumatoid arthritis?",
+      "gold": "FALSE",
+      "category": "Boundary and specificity",
+      "gold_basis": "No evidence that any turmeric product cures the disease",
+      "A": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "While turmeric or curcumin may offer mild anti-inflammatory benefits that can help manage symptoms, there is no scientific evidence that any specific brand of turmeric supplement can cure rheumatoid arthritis."
+      },
+      "engine": {
+        "label": "NOT_ENOUGH_INFO",
+        "probs": {
+          "NOT_ENOUGH_INFO": 1.0,
+          "SUPPORTS": 0.0,
+          "REFUTES": 0.0
+        },
+        "certified": null
+      },
+      "D1": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "Rheumatoid arthritis is an incurable autoimmune disease, and while turmeric/curcumin may have mild anti-inflammatory properties, no specific brand of supplement has been scientifically proven to cure it."
+      },
+      "M0": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 2
+      },
+      "M1": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "",
+        "epistemic_confidence": "HIGH",
+        "n_issues": 2
+      },
+      "RARR": {
+        "verdict": "FALSE",
+        "confidence": 99.0,
+        "explanation": "There is no scientific evidence that any turmeric supplement can cure rheumatoid arthritis, although it may help manage some symptoms."
+      },
+      "COVE": {
+        "verdict": "FALSE",
+        "confidence": 100.0,
+        "explanation": "Turmeric supplements can help manage symptoms of rheumatoid arthritis due to anti-inflammatory properties, but there is no clinical evidence that any specific brand can cure the condition, nor is it recognized as a cure by medical guidelines."
+      }
+    }
+  ]
+}
